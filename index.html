@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>CampusRide — Metro Ticket</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app">
+
+  <!-- ══════════════════════════
+       SCREEN 1 — BOOK TICKET
+  ══════════════════════════ -->
+  <div class="screen active" id="s-book">
+    <div class="screen-inner">
+
+      <div class="brand-row">
+        <div class="brand-logo">🚇 CampusRide</div>
+        <div class="brand-badge">Student Pass</div>
+      </div>
+
+      <h1 class="page-title">College<br>to Metro</h1>
+
+      <!-- Route Visual -->
+      <div class="route-card">
+        <div class="route-stop">
+          <span class="stop-emoji">🏫</span>
+          <div class="stop-info">
+            <div class="stop-name">College</div>
+            <div class="stop-sub">Main Gate</div>
+          </div>
+        </div>
+        <div class="route-line">
+          <div class="line-dot start"></div>
+          <div class="line-track">
+            <div class="line-moving"></div>
+          </div>
+          <div class="line-dot end"></div>
+          <div class="dist-chip">700 m</div>
+        </div>
+        <div class="route-stop right">
+          <span class="stop-emoji">🚇</span>
+          <div class="stop-info">
+            <div class="stop-name">Metro</div>
+            <div class="stop-sub">Station</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="price-row">
+        <div class="price-left">
+          <div class="price-label">Ticket Price</div>
+          <div class="price-value">₹10</div>
+        </div>
+        <div class="price-right">
+          <div class="price-tag">One Way</div>
+          <div class="price-note">Valid today only</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-section">
+        <div class="field">
+          <label class="field-label">Your Name</label>
+          <input class="field-input" id="inp-name" type="text" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="field-label">Roll Number</label>
+          <input class="field-input" id="inp-roll" type="text" placeholder="e.g. 21CS045">
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <button class="cta-btn" onclick="goToPay()">
+        <span>Buy Ticket — ₹10</span>
+        <span class="cta-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       SCREEN 2 — UPI PAYMENT
+  ══════════════════════════ -->
+  <div class="screen" id="s-pay">
+    <div class="screen-inner">
+
+      <button class="back-btn" onclick="show('s-book')">
+        <span class="back-icon">←</span> Back
+      </button>
+
+      <h2 class="pay-title">Pay via UPI</h2>
+      <p class="pay-sub">Amount is pre-filled. Just tap &amp; confirm.</p>
+
+      <!-- Amount Box -->
+      <div class="amount-box">
+        <div class="amount-to">Paying to</div>
+        <div class="amount-upi">abdul2007abcd-1@oksbi</div>
+        <div class="amount-num">₹10</div>
+      </div>
+
+      <!-- UPI App Buttons -->
+      <div class="apps-heading">Open with your UPI app</div>
+      <div class="apps-list">
+
+        <button class="app-tile gpay" onclick="openGPay()">
+          <div class="app-tile-icon">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+              <text x="4" y="36" font-size="36" font-weight="900" fill="#4285F4">G</text>
+            </svg>
+          </div>
+          <div class="app-tile-info">
+            <div class="app-tile-name">Google Pay</div>
+            <div class="app-tile-sub">₹10 auto-filled</div>
+          </div>
+          <div class="app-tile-arrow">↗</div>
+        </button>
+
+        <button class="app-tile phonepe" onclick="openPhonePe()">
+          <div class="app-tile-icon" style="background:#5f259f;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px;">Pe</div>
+          <div class="app-tile-info">
+            <div class="app-tile-name">PhonePe</div>
+            <div class="app-tile-sub">₹10 auto-filled</div>
+          </div>
+          <div class="app-tile-arrow">↗</div>
+        </button>
+
+        <button class="app-tile paytm" onclick="openPaytm()">
+          <div class="app-tile-icon" style="background:#00b9f5;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;">Pay</div>
+          <div class="app-tile-info">
+            <div class="app-tile-name">Paytm</div>
+            <div class="app-tile-sub">₹10 auto-filled</div>
+          </div>
+          <div class="app-tile-arrow">↗</div>
+        </button>
+
+        <button class="app-tile other" onclick="openOther()">
+          <div class="app-tile-icon" style="background:#f0f4ff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:20px;">⋯</div>
+          <div class="app-tile-info">
+            <div class="app-tile-name">Other App</div>
+            <div class="app-tile-sub">Any UPI app</div>
+          </div>
+          <div class="app-tile-arrow">↗</div>
+        </button>
+
+      </div>
+
+      <!-- Copy UPI -->
+      <div class="copy-strip" onclick="copyUPI()">
+        <div class="copy-upi-text">abdul2007abcd-1@oksbi</div>
+        <button class="copy-chip" id="copy-btn">COPY</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       SCREEN 3 — WAITING
+  ══════════════════════════ -->
+  <div class="screen" id="s-waiting">
+    <div class="screen-inner waiting-inner">
+
+      <!-- Animated payment radar -->
+      <div class="radar-wrap">
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+        <div class="radar-ring r3"></div>
+        <div class="radar-core">💸</div>
+      </div>
+
+      <h2 class="wait-title" id="wait-title">Waiting for Payment…</h2>
+      <p class="wait-sub" id="wait-sub">Complete the ₹10 payment in your UPI app.<br>We'll detect it automatically when you return.</p>
+
+      <!-- Progress -->
+      <div class="prog-wrap">
+        <div class="prog-track">
+          <div class="prog-fill" id="prog-fill"></div>
+        </div>
+        <div class="prog-steps">
+          <span class="prog-step active" id="ps1">Opened app</span>
+          <span class="prog-step" id="ps2">Payment sent</span>
+          <span class="prog-step" id="ps3">Confirmed</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="or-divider"><span>or confirm manually</span></div>
+
+      <!-- Transaction ID input -->
+      <div class="txn-card">
+        <div class="txn-card-title">Enter UTR / Transaction ID</div>
+        <div class="txn-card-hint">After paying, GPay shows a 12-digit transaction ID. Paste it here.</div>
+        <div class="txn-row">
+          <input class="txn-input" id="txn-input" type="text" placeholder="e.g. 506432187654" maxlength="20" inputmode="numeric">
+          <button class="txn-btn" onclick="verifyTxn()">Verify</button>
+        </div>
+      </div>
+
+      <button class="skip-link" onclick="goToSuccess('manual')">
+        Already paid but no transaction ID? →
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       SCREEN 4 — SUCCESS
+  ══════════════════════════ -->
+  <div class="screen" id="s-success">
+
+    <!-- Hero -->
+    <div class="success-hero">
+      <div class="success-burst">
+        <div class="burst-ring b1"></div>
+        <div class="burst-ring b2"></div>
+        <div class="check-wrap">
+          <div class="check-icon">✓</div>
+        </div>
+      </div>
+      <h2 class="success-title">Payment Done!</h2>
+      <p class="success-sub">Your ticket is confirmed &amp; ready</p>
+    </div>
+
+    <!-- Ticket -->
+    <div class="ticket">
+
+      <div class="ticket-header">
+        <div class="ticket-brand">🎟 CampusRide Transit</div>
+        <div class="ticket-route">
+          <span class="tk-station">🏫 College</span>
+          <span class="tk-arrow">——→</span>
+          <span class="tk-station">🚇 Metro</span>
+        </div>
+        <div class="ticket-dist">700 m · One Way</div>
+      </div>
+
+      <!-- Tear line -->
+      <div class="tear-line">
+        <div class="tear-hole left"></div>
+        <div class="tear-dashes"></div>
+        <div class="tear-hole right"></div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="tk-grid">
+          <div class="tk-field">
+            <div class="tk-label">Passenger</div>
+            <div class="tk-value" id="t-name">—</div>
+          </div>
+          <div class="tk-field">
+            <div class="tk-label">Roll No.</div>
+            <div class="tk-value accent" id="t-roll">—</div>
+          </div>
+          <div class="tk-field">
+            <div class="tk-label">Paid</div>
+            <div class="tk-value accent">₹10</div>
+          </div>
+          <div class="tk-field">
+            <div class="tk-label">Time</div>
+            <div class="tk-value" id="t-time">—</div>
+          </div>
+        </div>
+
+        <!-- QR + ID -->
+        <div class="tk-qr-row">
+          <div class="qr-box">
+            <canvas id="qr-c" width="72" height="72"></canvas>
+          </div>
+          <div class="tk-qr-info">
+            <div class="tk-qr-id" id="t-tid">TKT-XXXXXX</div>
+            <div class="tk-qr-note">Show this QR to the gate guard for entry</div>
+            <div class="tk-txn" id="t-txn"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active bar -->
+      <div class="ticket-active">
+        <span class="active-dot"></span>
+        <span class="active-label">Active — Valid until midnight today</span>
+      </div>
+
+    </div>
+
+    <div class="success-footer">
+      <button class="new-ticket-btn" onclick="reset()">+ Buy Another Ticket</button>
+    </div>
+
+  </div>
+
+</div><!-- .app -->
+
+<script src="app.js"></script>
+</body>
+</html>
